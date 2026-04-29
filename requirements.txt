@@ -26,9 +26,7 @@ rank-bm25==0.2.2
 
 # Document loading
 pypdf==5.0.1
-docx2txt==0.8           # required by langchain Docx2txtLoader for .docx
-python-docx==1.1.2
-unstructured==0.16.5
+docx2txt==0.8
 
 # Web search fallback (free, no API key)
 duckduckgo-search==6.3.0
@@ -43,4 +41,4 @@ pytest-asyncio==0.24.0
 
 # Utility
 pydantic==2.9.2
-tiktoken==0.8.0
+tiktoken>=0.7.0
