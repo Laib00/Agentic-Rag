@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="node" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3f5fb"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b8afd"/>
+      <stop offset="100%" stop-color="#9b6bfd"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-acc" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#9b6bfd"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#fafbff"/>
+
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Agentic RAG — control flow</text>
+  <text x="490" y="62" text-anchor="middle" font-size="13" fill="#6b7280">decisions in purple · cycles allow self-correction</text>
+
+  <!-- User -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="120" width="140" height="56" rx="28" fill="url(#acc)"/>
+    <text x="110" y="155" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">User question</text>
+  </g>
+
+  <!-- rewrite -->
+  <g filter="url(#shadow)">
+    <rect x="240" y="120" width="160" height="56" rx="10" fill="url(#node)" stroke="#d4daee"/>
+    <text x="320" y="148" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Rewrite</text>
+    <text x="320" y="166" text-anchor="middle" font-size="11" fill="#6b7280">expand &amp; clean query</text>
+  </g>
+
+  <!-- retrieve -->
+  <g filter="url(#shadow)">
+    <rect x="460" y="120" width="200" height="76" rx="10" fill="url(#node)" stroke="#d4daee"/>
+    <text x="560" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Hybrid retrieve</text>
+    <text x="560" y="164" text-anchor="middle" font-size="11" fill="#6b7280">BM25 + dense → RRF fuse</text>
+    <text x="560" y="180" text-anchor="middle" font-size="11" fill="#6b7280">→ cross-encoder rerank</text>
+  </g>
+
+  <!-- grade (decision) -->
+  <g filter="url(#shadow)">
+    <polygon points="780,148 860,108 940,148 860,188" fill="url(#acc)"/>
+    <text x="860" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Grade</text>
+    <text x="860" y="162" text-anchor="middle" font-size="11" fill="#fff">relevant?</text>
+  </g>
+
+  <!-- web search -->
+  <g filter="url(#shadow)">
+    <rect x="780" y="240" width="160" height="60" rx="10" fill="url(#node)" stroke="#d4daee"/>
+    <text x="860" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Web search</text>
+    <text x="860" y="285" text-anchor="middle" font-size="11" fill="#6b7280">DuckDuckGo fallback</text>
+  </g>
+
+  <!-- generate -->
+  <g filter="url(#shadow)">
+    <rect x="460" y="340" width="200" height="76" rx="10" fill="url(#node)" stroke="#d4daee"/>
+    <text x="560" y="366" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Generate</text>
+    <text x="560" y="384" text-anchor="middle" font-size="11" fill="#6b7280">answer with [n] citations</text>
+    <text x="560" y="400" text-anchor="middle" font-size="11" fill="#6b7280">grounded in numbered context</text>
+  </g>
+
+  <!-- verify (decision) -->
+  <g filter="url(#shadow)">
+    <polygon points="240,388 320,348 400,388 320,428" fill="url(#acc)"/>
+    <text x="320" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Verify</text>
+    <text x="320" y="400" text-anchor="middle" font-size="11" fill="#fff">grounded?</text>
+  </g>
+
+  <!-- end -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="360" width="140" height="56" rx="28" fill="#0c7a3e"/>
+    <text x="110" y="394" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Final answer</text>
+  </g>
+
+  <!-- Edges -->
+  <line x1="180" y1="148" x2="240" y2="148" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="400" y1="148" x2="460" y2="148" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="660" y1="148" x2="780" y2="148" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- grade no -> web -->
+  <line x1="860" y1="188" x2="860" y2="240" stroke="#9b6bfd" stroke-width="2" marker-end="url(#arrow-acc)"/>
+  <text x="872" y="218" font-size="12" font-weight="600" fill="#9b6bfd">no</text>
+
+  <!-- grade yes -> generate -->
+  <path d="M 820 178 Q 720 230 660 360" fill="none" stroke="#9b6bfd" stroke-width="2" marker-end="url(#arrow-acc)"/>
+  <text x="700" y="240" font-size="12" font-weight="600" fill="#9b6bfd">yes</text>
+
+  <!-- web -> generate -->
+  <path d="M 780 290 Q 700 330 660 360" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- generate -> verify -->
+  <line x1="460" y1="388" x2="400" y2="388" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- verify yes -> final -->
+  <line x1="240" y1="388" x2="180" y2="388" stroke="#9b6bfd" stroke-width="2" marker-end="url(#arrow-acc)"/>
+  <text x="195" y="380" font-size="12" font-weight="600" fill="#9b6bfd">yes</text>
+
+  <!-- verify no -> rewrite (cycle) -->
+  <path d="M 320 348 Q 320 230 320 176" fill="none" stroke="#9b6bfd" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-acc)"/>
+  <text x="332" y="290" font-size="12" font-weight="600" fill="#9b6bfd">no — retry (≤2)</text>
+
+  <!-- Legend -->
+  <g transform="translate(40, 500)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="#1f2937">Why this is agentic</text>
+    <text x="0" y="22" font-size="12" fill="#374151">• Decision nodes (Grade, Verify) change routing based on LLM judgement.</text>
+    <text x="0" y="42" font-size="12" fill="#374151">• Cycles allow the agent to rewrite and retry on bad grounding — not possible in a linear chain.</text>
+    <text x="0" y="62" font-size="12" fill="#374151">• Tool selection (vector store vs. web search) is evidence-driven, not pre-baked.</text>
+    <text x="0" y="82" font-size="12" fill="#374151">• Every step is appended to a trace, making the agent observable and debuggable.</text>
+  </g>
+</svg>

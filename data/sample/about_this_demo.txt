@@ -1,0 +1,17 @@
+Agentic RAG Demo Document
+
+This is a tiny seed document so you can sanity-check the pipeline before uploading your own files.
+
+The system is built on five ideas:
+
+1. Hybrid retrieval. We run BM25 and dense vector search in parallel and fuse the results with Reciprocal Rank Fusion. BM25 catches exact matches like product codes; vectors catch paraphrases.
+
+2. Reranking. A cross-encoder reads each candidate together with the query and produces a fresh score. This is too expensive to run on the whole corpus, so we only rerank the shortlist.
+
+3. Self-correction. After generating an answer, a verification node checks whether the answer is actually entailed by the retrieved facts. If not, the agent rewrites the question and tries again, up to two times.
+
+4. Web fallback. If the local documents do not contain enough information, the agent falls back to a DuckDuckGo search and merges those results into the context.
+
+5. Citations. Every claim in the final answer carries an inline marker like [1] that maps back to a numbered source card.
+
+After ingesting this file, try asking: "What are the five ideas behind this system?" or "How does the agent decide when to use web search?"

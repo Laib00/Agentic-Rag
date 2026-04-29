@@ -1,0 +1,46 @@
+# Core
+streamlit==1.39.0
+python-dotenv==1.0.1
+
+# LLM (free tier)
+groq==0.11.0
+langchain-groq==0.2.1
+
+# LangChain ecosystem
+langchain==0.3.7
+langchain-core==0.3.15
+langchain-community==0.3.5
+langchain-text-splitters==0.3.2
+langgraph==0.2.45
+
+# Embeddings & Reranking (free, local)
+sentence-transformers==3.2.1
+langchain-huggingface==0.1.2
+
+# Vector store
+chromadb==0.5.18
+langchain-chroma==0.1.4
+
+# Hybrid retrieval
+rank-bm25==0.2.2
+
+# Document loading
+pypdf==5.0.1
+docx2txt==0.8           # required by langchain Docx2txtLoader for .docx
+python-docx==1.1.2
+unstructured==0.16.5
+
+# Web search fallback (free, no API key)
+duckduckgo-search==6.3.0
+
+# Evaluation
+ragas==0.2.3
+datasets==3.0.2
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+
+# Utility
+pydantic==2.9.2
+tiktoken==0.8.0

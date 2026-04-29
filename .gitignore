@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+.chroma_db/
+.DS_Store
+*.log
+data/uploaded/
+.streamlit/secrets.toml

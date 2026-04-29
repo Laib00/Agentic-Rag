@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What is the main topic of the document?",
+    "ground_truth": "Replace with the topic of your test corpus."
+  },
+  {
+    "question": "Summarize the key findings or conclusions.",
+    "ground_truth": "Replace with the expected summary."
+  },
+  {
+    "question": "What evidence is provided for the central claim?",
+    "ground_truth": "Replace with the expected evidence."
+  }
+]
